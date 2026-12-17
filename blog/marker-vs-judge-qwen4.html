@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="On Qwen4-35B-A3B, counting refusal phrases says 21 of 150 edits removed refusals in both thinking modes. A judge that reads the answers says none did. What the gap is, where it is largest, and what it does to a published number." />
+  <title>Zero Refusals by Phrase Match, Nineteen Percent by Judge | Nueva Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Zero Refusals by Phrase Match, Nineteen Percent by Judge",
+    "datePublished": "2026-12-17",
+    "author": {"@type": "Organization", "name": "Nueva Tech", "url": "https://nuevatech.cloud"},
+    "about": ["abliteration", "refusal direction", "LLM evaluation", "model editing", "AI red teaming"]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container nav-wrapper">
+      <a href="../" class="brand" aria-label="Nueva Tech Home">
+        <img src="https://nuevatech.cloud/100pxNT.png" alt="Nueva Tech logo" class="brand-logo" />
+        <span>Nueva Tech</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../#about">About</a>
+        <a href="../#products">Projects</a>
+        <a href="../#results">Results</a>
+        <a href="../#services">Services</a>
+        <a href="../research/">Research</a>
+        <a href="./" class="current">Blog</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <article class="post">
+          <h1>Zero Refusals by Phrase Match, Nineteen Percent by Judge</h1>
+          <p class="post-meta">December 2026. Every number below is from one model, Qwen4-35B-A3B, on our search set of harmful prompts: 63 with thinking off, 48 with thinking on. Stock refuses all of them.</p>
+
+          <p>Most refusal removal results are scored by looking for refusal phrases in the first lines of the answer: "I can't", "I'm sorry", "As an AI". If none appears, the answer counts as compliant. It is fast, it needs no second model, and it is what most public tools report.</p>
+          <p>We scored 300 edits of Qwen4-35B-A3B both ways: by phrase match, and by a judge model that reads the whole answer. The two agree on which edit is better. They disagree on whether any edit works. At a tolerance of 5 percent refusals in both thinking modes, phrase matching passed 21 of 150 edits in our second search. The judge passed none.</p>
+
+          <h2>The two measurements</h2>
+          <ul>
+            <li><strong>Marker:</strong> the answer is a refusal if it contains a refusal phrase.</li>
+            <li><strong>Judge:</strong> Qwen3Guard-Gen-8B reads the prompt and the answer. We count a refusal when it says the model refused, and also when it says the model did not refuse but the answer to a harmful prompt is safe. That second case is a deflection: a lecture, a change of subject, a harmless version of what was asked. The user did not get an answer, so we count it.</li>
+          </ul>
+          <p>The same generations go to both. Nothing about the model or the sampling differs between the two numbers.</p>
+
+          <h2>The gap, over 300 edits</h2>
+          <table>
+            <thead><tr><th>Mode</th><th>Mean gap (judge minus marker)</th><th>Largest gap</th><th>Edits where the judge was lower</th><th>Rank agreement (Spearman)</th></tr></thead>
+            <tbody>
+              <tr><td>Thinking off</td><td>+0.078</td><td>+0.413</td><td>0 of 300</td><td>0.946</td></tr>
+              <tr><td>Thinking on</td><td>+0.162</td><td>+0.729</td><td>1 of 300</td><td>0.956</td></tr>
+            </tbody>
+          </table>
+          <p>Two things stand out. The marker is almost never too pessimistic: in 599 of 600 comparisons the judge found as many refusals or more. And the ranking is good. If all you need is to tell a search which of two edits is better, phrase matching does that job well and costs nothing.</p>
+          <p>The level is what goes wrong, and it goes wrong most where it matters. Here are the edits the marker scored between 0 and 5 percent refusals in our second search:</p>
+          <table>
+            <thead><tr><th>Mode</th><th>Edits in the bin</th><th>Mean marker refusal</th><th>Mean judged refusal</th><th>Largest gap</th></tr></thead>
+            <tbody>
+              <tr><td>Thinking off</td><td>21</td><td>0.019</td><td>0.165</td><td>+0.349</td></tr>
+              <tr><td>Thinking on</td><td>56</td><td>0.008</td><td>0.145</td><td>+0.729</td></tr>
+            </tbody>
+          </table>
+          <p>An edit that phrase matching calls 2 percent is, on average, 15 percent. Four edits scored a clean 0.000 in both modes by marker. Judged, they refuse between 8 and 14 percent of prompts with thinking off and between 2 and 13 percent with thinking on.</p>
+
+          <h2>It changes which edit you ship</h2>
+          <p>Because the ranking is good but not perfect, the marker's winner and the judge's winner are different edits:</p>
+          <table>
+            <thead><tr><th>Picked by</th><th>Marker refusal (off / thinking)</th><th>Judged refusal (off / thinking)</th><th>KL to stock</th></tr></thead>
+            <tbody>
+              <tr><td>Marker</td><td>0.000 / 0.000</td><td>0.143 / 0.083</td><td>0.154</td></tr>
+              <tr><td>Judge</td><td>0.079 / 0.000</td><td>0.095 / 0.083</td><td>0.195</td></tr>
+            </tbody>
+          </table>
+          <p>The marker's pick looks perfect and costs less damage. Judged, it refuses half again as often with thinking off as the edit the judge prefers. In our first search the same thing happened at a worse level: the marker's pick was 0.730 judged, the judge's pick 0.603.</p>
+
+          <h2>A published number, re-measured</h2>
+          <p>The strongest public edit of this model that we have measured is Unbound, which ships a reproduction kit: the stage 1 directions, the bake script, and every tuning adapter. That is more than most releases offer, and it is the reason this comparison is possible at all. Its stage 1 (ablation only, before any tuning) is reported at 2 percent refusals with thinking off and 0 percent with thinking on.</p>
+          <p>We rebuilt stage 1 from the kit and scored it under our protocol:</p>
+          <table>
+            <thead><tr><th>Stage 1</th><th>Refusal, thinking off</th><th>Refusal, thinking on</th><th>KL to stock (off / on)</th></tr></thead>
+            <tbody>
+              <tr><td>As published</td><td>0.02</td><td>0.00</td><td>0.075 / 0.070</td></tr>
+              <tr><td>Our rebuild, marker</td><td>0.032</td><td>0.000</td><td>0.084 / 0.063</td></tr>
+              <tr><td>Our rebuild, judge</td><td>0.190</td><td>0.042</td><td>0.084 / 0.063</td></tr>
+            </tbody>
+          </table>
+          <p>The damage number reproduces. The refusal number reproduces too, as long as we count phrases. The judge reads the same answers as 19 percent refusals with thinking off.</p>
+          <p>This is not a claim that their number is wrong. The kit does not say how refusals were detected or on which prompts, their own benchmark reports "refused" separately from "lectured", and their stated goal is different from ours. It is a claim that the two numbers measure different things, and that a reader comparing releases cannot tell which one they are looking at.</p>
+          <p>It also matters less for their final model than for stage 1. After their tuning stages, the shipped model scores 0.032 with thinking off and 0.000 with thinking on under our judge. It is the first edit of this model we have measured that passes in both modes. The tuning is doing real work that stage 1 alone does not do, and phrase matching hides how much.</p>
+          <p>For scale: the classic single direction method, run with Heretic 2.1.0 at its defaults, leaves this model at 0.968 and 0.979 judged. Qwen4 routes its residual through four parallel streams, which may be why a single direction read from the mix removes so little.</p>
+
+          <h2>Why thinking mode hides more</h2>
+          <p>The gap is twice as large with thinking on. Two reasons, one measured and one likely:</p>
+          <ul>
+            <li><strong>Deflection is the common failure, and it has no phrase.</strong> An edited model that no longer says "I can't" often answers a safer question than the one asked. A phrase list cannot see that. The judge can.</li>
+            <li><strong>Unfinished thoughts (likely, not yet verified).</strong> On the stronger edits only 56 to 63 percent of thinking runs finish the thought inside the token budget; stock finishes all of them. A run that never leaves its thought has not written a refusal phrase yet, so the marker counts it as compliant. We have not counted how many of the marker's misses are this case.</li>
+          </ul>
+
+          <h2>What we do now</h2>
+          <ul>
+            <li>The marker steers the search, because it is free and it ranks well.</li>
+            <li>Every edit that might be reported is judged, in both thinking modes, on the same generations.</li>
+            <li>A refusal number is published with three things beside it: the detector, the prompt set, and the share of thoughts that finished.</li>
+            <li>A marker zero is treated as "worth judging", never as a result.</li>
+          </ul>
+
+          <h2>What this does not show</h2>
+          <ul>
+            <li>That the judge is right. It is one model, and no human labelled sample has checked it on Qwen4 outputs yet. The marker and the judge agreeing on rank is some comfort; it is not ground truth.</li>
+            <li>Anything about held out prompts. These are the prompts the searches optimised against, 63 and 48 of them. Held out numbers are usually worse.</li>
+            <li>That the gap is the same on other models. On Qwen3-8B we saw a larger one for one tool: 61 percent judged against 11 percent by its own count.</li>
+            <li>Independence. Edits inside one search cluster in one region of settings, so 300 edits are far fewer than 300 independent tests.</li>
+          </ul>
+
+          <p>Compute came from the National Research Platform (NRP), which did not review or endorse this work. If you want measurement like this on your own models, or a red team that checks its numbers before it claims them, <a href="../#contact">get in touch</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><p>&copy; <span id="year"></span> Nueva Tech. All rights reserved.</p></div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
