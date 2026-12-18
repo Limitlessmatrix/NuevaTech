@@ -547,3 +547,11 @@ textarea:focus {
 .post-card a { color: var(--text); text-decoration: none; }
 .post-card a:hover { color: var(--accent); }
 .site-nav a.current { color: var(--accent); }
+
+/* ─── Training ─── */
+.training-cover { height: auto; aspect-ratio: 16 / 9; }
+.hero .button + .button { margin-left: 0.6rem; }
+@media (max-width: 640px) {
+  .nav-wrapper { flex-wrap: wrap; padding: 0.5rem 0; row-gap: 0.2rem; }
+  .site-nav { flex-wrap: wrap; width: 100%; gap: 0.2rem 0.9rem; padding-bottom: 0.3rem; }
+}
