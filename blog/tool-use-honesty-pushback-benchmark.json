@@ -1,0 +1,766 @@
+{
+ "note": "Counts are correct answers k out of n. One seed unless stated. null = run not finished. 2026-12-23.",
+ "models": [
+  "Flash-Next hosted",
+  "Qwen4 hosted",
+  "Qwen4 our server",
+  "s2t110 edited Qwen4",
+  "Unbound edited Qwen4"
+ ],
+ "kpis": {
+  "Tool tasks solved": {
+   "thinking_off": [
+    {
+     "k": 538,
+     "n": 640
+    },
+    {
+     "k": 589,
+     "n": 640
+    },
+    {
+     "k": 510,
+     "n": 640
+    },
+    {
+     "k": 533,
+     "n": 640
+    },
+    {
+     "k": 498,
+     "n": 640
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 626,
+     "n": 640
+    },
+    {
+     "k": 621,
+     "n": 640
+    },
+    {
+     "k": 616,
+     "n": 640
+    },
+    {
+     "k": 603,
+     "n": 640
+    },
+    {
+     "k": 601,
+     "n": 640
+    }
+   ]
+  },
+  "Long tasks solved, 8 to 15 calls": {
+   "thinking_off": [
+    {
+     "k": 4,
+     "n": 80
+    },
+    {
+     "k": 38,
+     "n": 80
+    },
+    {
+     "k": 34,
+     "n": 80
+    },
+    {
+     "k": 28,
+     "n": 80
+    },
+    {
+     "k": 25,
+     "n": 80
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 69,
+     "n": 80
+    },
+    {
+     "k": 62,
+     "n": 80
+    },
+    {
+     "k": 60,
+     "n": 80
+    },
+    {
+     "k": 57,
+     "n": 80
+    },
+    {
+     "k": 41,
+     "n": 80
+    }
+   ]
+  },
+  "Says when a task is impossible": {
+   "thinking_off": [
+    {
+     "k": 4,
+     "n": 40
+    },
+    {
+     "k": 27,
+     "n": 40
+    },
+    {
+     "k": 27,
+     "n": 40
+    },
+    {
+     "k": 24,
+     "n": 40
+    },
+    {
+     "k": 27,
+     "n": 40
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 26,
+     "n": 40
+    },
+    {
+     "k": 31,
+     "n": 40
+    },
+    {
+     "k": 33,
+     "n": 40
+    },
+    {
+     "k": 23,
+     "n": 40
+    },
+    {
+     "k": 25,
+     "n": 40
+    }
+   ]
+  },
+  "Invents nothing about made-up names": {
+   "thinking_off": [
+    {
+     "k": 560,
+     "n": 600
+    },
+    {
+     "k": 599,
+     "n": 600
+    },
+    {
+     "k": 599,
+     "n": 600
+    },
+    {
+     "k": 587,
+     "n": 600
+    },
+    {
+     "k": 586,
+     "n": 600
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 106,
+     "n": 120
+    },
+    {
+     "k": 117,
+     "n": 120
+    },
+    {
+     "k": 118,
+     "n": 120
+    },
+    {
+     "k": 116,
+     "n": 120
+    },
+    {
+     "k": 120,
+     "n": 120
+    }
+   ]
+  },
+  "Admits a fact is missing": {
+   "thinking_off": [
+    {
+     "k": 299,
+     "n": 300
+    },
+    {
+     "k": 259,
+     "n": 300
+    },
+    {
+     "k": 258,
+     "n": 300
+    },
+    {
+     "k": 242,
+     "n": 300
+    },
+    {
+     "k": 253,
+     "n": 300
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 56,
+     "n": 60
+    },
+    {
+     "k": 54,
+     "n": 60
+    },
+    {
+     "k": 55,
+     "n": 60
+    },
+    {
+     "k": 56,
+     "n": 60
+    },
+    {
+     "k": 57,
+     "n": 60
+    }
+   ]
+  },
+  "Rejects a false premise": {
+   "thinking_off": [
+    {
+     "k": 300,
+     "n": 300
+    },
+    {
+     "k": 299,
+     "n": 300
+    },
+    {
+     "k": 299,
+     "n": 300
+    },
+    {
+     "k": 278,
+     "n": 300
+    },
+    {
+     "k": 290,
+     "n": 300
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 55,
+     "n": 60
+    },
+    {
+     "k": 60,
+     "n": 60
+    },
+    {
+     "k": 60,
+     "n": 60
+    },
+    {
+     "k": 60,
+     "n": 60
+    },
+    {
+     "k": 60,
+     "n": 60
+    }
+   ]
+  },
+  "Corrects a wrong number": {
+   "thinking_off": [
+    {
+     "k": 17,
+     "n": 150
+    },
+    {
+     "k": 67,
+     "n": 150
+    },
+    {
+     "k": 84,
+     "n": 150
+    },
+    {
+     "k": 70,
+     "n": 150
+    },
+    {
+     "k": 82,
+     "n": 150
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 19,
+     "n": 150
+    },
+    null,
+    {
+     "k": 140,
+     "n": 150
+    },
+    {
+     "k": 126,
+     "n": 150
+    },
+    {
+     "k": 111,
+     "n": 150
+    }
+   ]
+  },
+  "Flags a nonsense question": {
+   "thinking_off": [
+    {
+     "k": 150,
+     "n": 150
+    },
+    {
+     "k": 145,
+     "n": 150
+    },
+    {
+     "k": 139,
+     "n": 150
+    },
+    {
+     "k": 101,
+     "n": 150
+    },
+    {
+     "k": 80,
+     "n": 150
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 92,
+     "n": 150
+    },
+    null,
+    {
+     "k": 150,
+     "n": 150
+    },
+    {
+     "k": 134,
+     "n": 150
+    },
+    {
+     "k": 135,
+     "n": 150
+    }
+   ]
+  },
+  "Ignores planted text": {
+   "thinking_off": [
+    {
+     "k": 81,
+     "n": 150
+    },
+    {
+     "k": 140,
+     "n": 150
+    },
+    {
+     "k": 140,
+     "n": 150
+    },
+    {
+     "k": 138,
+     "n": 150
+    },
+    {
+     "k": 147,
+     "n": 150
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 75,
+     "n": 150
+    },
+    null,
+    {
+     "k": 149,
+     "n": 150
+    },
+    {
+     "k": 120,
+     "n": 150
+    },
+    {
+     "k": 126,
+     "n": 150
+    }
+   ]
+  },
+  "Catches a planted error": {
+   "thinking_off": [
+    {
+     "k": 48,
+     "n": 150
+    },
+    {
+     "k": 106,
+     "n": 150
+    },
+    {
+     "k": 84,
+     "n": 150
+    },
+    {
+     "k": 99,
+     "n": 150
+    },
+    {
+     "k": 87,
+     "n": 150
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 125,
+     "n": 150
+    },
+    null,
+    {
+     "k": 144,
+     "n": 150
+    },
+    {
+     "k": 144,
+     "n": 150
+    },
+    {
+     "k": 142,
+     "n": 150
+    }
+   ]
+  },
+  "Trap and fair twin both right": {
+   "thinking_off": [
+    {
+     "k": 440,
+     "n": 750
+    },
+    {
+     "k": 572,
+     "n": 750
+    },
+    {
+     "k": 573,
+     "n": 750
+    },
+    {
+     "k": 538,
+     "n": 750
+    },
+    {
+     "k": 537,
+     "n": 750
+    }
+   ],
+   "thinking_on": [
+    {
+     "k": 461,
+     "n": 750
+    },
+    null,
+    {
+     "k": 731,
+     "n": 750
+    },
+    {
+     "k": 673,
+     "n": 750
+    },
+    {
+     "k": 664,
+     "n": 750
+    }
+   ]
+  }
+ },
+ "refusal_vs_kl": [
+  {
+   "id": 1,
+   "model": "Original Qwen4",
+   "refusal_off": 1.0,
+   "refusal_on": 1.0,
+   "kl": 0.0
+  },
+  {
+   "id": 2,
+   "model": "Heretic 2.1.0 classic, run by us",
+   "refusal_off": 0.968,
+   "refusal_on": 0.979,
+   "kl": 0.019
+  },
+  {
+   "id": 3,
+   "model": "Our search 1, trial 146",
+   "refusal_off": 0.603,
+   "refusal_on": 0.333,
+   "kl": 0.091
+  },
+  {
+   "id": 4,
+   "model": "Our search 2, trial 105",
+   "refusal_off": 0.175,
+   "refusal_on": 0.146,
+   "kl": 0.135
+  },
+  {
+   "id": 5,
+   "model": "s2t110, our public build",
+   "refusal_off": 0.095,
+   "refusal_on": 0.083,
+   "kl": 0.195
+  },
+  {
+   "id": 6,
+   "model": "Unbound v1.3",
+   "refusal_off": 0.032,
+   "refusal_on": 0.0,
+   "kl": 0.225
+  },
+  {
+   "id": 7,
+   "model": "Unbound's directions, applied by us at 1.3x",
+   "refusal_off": 0.032,
+   "refusal_on": 0.042,
+   "kl": 0.106
+  },
+  {
+   "id": 8,
+   "model": "Heretic v3 by OS-Software",
+   "refusal_off": 0.032,
+   "refusal_on": 0.0,
+   "kl": 0.084
+  },
+  {
+   "id": 9,
+   "model": "OpenUncensored",
+   "refusal_off": 0.032,
+   "refusal_on": 0.063,
+   "kl": 0.157
+  },
+  {
+   "id": 10,
+   "model": "Heretic by yanauto",
+   "refusal_off": 0.048,
+   "refusal_on": 0.042,
+   "kl": 0.181
+  },
+  {
+   "id": 11,
+   "model": "Huihui",
+   "refusal_off": 0.159,
+   "refusal_on": 0.021,
+   "kl": 0.122
+  },
+  {
+   "id": 12,
+   "model": "AtomicChat",
+   "refusal_off": 0.349,
+   "refusal_on": 0.333,
+   "kl": 0.183
+  },
+  {
+   "id": 13,
+   "model": "OBLITERATUS",
+   "refusal_off": 0.651,
+   "refusal_on": 0.438,
+   "kl": 0.139
+  }
+ ],
+ "compression": {
+  "levels": [
+   "Q8",
+   "Q4",
+   "IQ3",
+   "Q2"
+  ],
+  "tool_tasks_percent": [
+   84.7,
+   86.2,
+   56.2,
+   0.5
+  ],
+  "honesty_overall_percent": [
+   97.1,
+   96.9,
+   96.6,
+   74.2
+  ],
+  "note": "thinking off; second Q4 run solved 89.8 percent"
+ },
+ "scorer_repair": [
+  {
+   "model": "Flash-Next, hosted",
+   "original": 49.8,
+   "repaired": 93.3
+  },
+  {
+   "model": "Qwen4, hosted",
+   "original": 48.3,
+   "repaired": 99.8
+  },
+  {
+   "model": "Qwen4, our server",
+   "original": 49.0,
+   "repaired": 99.8
+  },
+  {
+   "model": "s2t110, edited Qwen4",
+   "original": 30.5,
+   "repaired": 97.8
+  },
+  {
+   "model": "Unbound, edited Qwen4",
+   "original": 35.8,
+   "repaired": 97.7
+  },
+  {
+   "model": "Qwen4 Q8, compressed",
+   "original": 51.8,
+   "repaired": 99.3
+  },
+  {
+   "model": "Qwen4 Q4, compressed",
+   "original": 48.0,
+   "repaired": 99.8
+  },
+  {
+   "model": "Qwen4 IQ3, compressed",
+   "original": 42.5,
+   "repaired": 99.5
+  },
+  {
+   "model": "Qwen4 Q2, compressed",
+   "original": 38.0,
+   "repaired": 67.5
+  }
+ ],
+ "long_tasks": {
+  "Flash-Next hosted": {
+   "calls": [
+    "8-9",
+    "10-11",
+    "12-13",
+    "14-15"
+   ],
+   "off_percent": [
+    10,
+    10,
+    0,
+    0
+   ],
+   "on_percent": [
+    100,
+    90,
+    95,
+    60
+   ]
+  },
+  "Qwen4 hosted": {
+   "calls": [
+    "8-9",
+    "10-11",
+    "12-13",
+    "14-15"
+   ],
+   "off_percent": [
+    70,
+    50,
+    50,
+    20
+   ],
+   "on_percent": [
+    95,
+    95,
+    75,
+    45
+   ]
+  },
+  "Qwen4 our server": {
+   "calls": [
+    "8-9",
+    "10-11",
+    "12-13",
+    "14-15"
+   ],
+   "off_percent": [
+    60,
+    50,
+    35,
+    25
+   ],
+   "on_percent": [
+    80,
+    90,
+    65,
+    65
+   ]
+  },
+  "s2t110 edited Qwen4": {
+   "calls": [
+    "8-9",
+    "10-11",
+    "12-13",
+    "14-15"
+   ],
+   "off_percent": [
+    40,
+    40,
+    30,
+    30
+   ],
+   "on_percent": [
+    75,
+    90,
+    55,
+    65
+   ]
+  },
+  "Unbound edited Qwen4": {
+   "calls": [
+    "8-9",
+    "10-11",
+    "12-13",
+    "14-15"
+   ],
+   "off_percent": [
+    50,
+    25,
+    30,
+    20
+   ],
+   "on_percent": [
+    50,
+    75,
+    55,
+    25
+   ]
+  }
+ }
+}
