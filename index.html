@@ -5,12 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Nueva Tech builds products and delivers expert technical consulting across software, hardware, cybersecurity, and field operations. From AI SaaS platforms to decentralized systems." />
   <title>Nueva Tech | Products & Technical Consulting</title>
+  <link rel="canonical" href="https://nuevatech.cloud/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nueva Tech | AI Training, Products and Technical Consulting" />
+  <meta property="og:description" content="AI classes and one to one tutoring from a working AI red teamer, plus product builds and technical consulting." />
+  <meta property="og:url" content="https://nuevatech.cloud/" />
+  <meta property="og:image" content="https://nuevatech.cloud/ai-foundations-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="promo-bar" href="ai-foundations/"><strong>New:</strong> AI Foundations, the recorded class. 40 lectures and a red team lab kit for $39. See what is inside &rarr;</a>
   <!-- ─── Header ─── -->
   <header class="site-header" role="banner">
     <div class="container nav-wrapper">
@@ -39,7 +47,7 @@
           <h1>We Build Products.<br/>We Solve Problems.</h1>
           <h2>Nueva Tech is a product studio and technical consultancy. We build SaaS platforms, decentralized systems, and high-performance infrastructure from the ground up.</h2>
           <a href="#products" class="button">See Our Work</a>
-          <a href="#training" class="button button--outline">Take the AI Class</a>
+          <a href="ai-foundations/" class="button button--outline">Take the AI Class</a>
         </div>
         <div class="hero-visual">
           <img src="https://nuevatech.cloud/server.jpg" alt="Advanced server and networking equipment" />
@@ -121,10 +129,13 @@
               <span class="tech-tag">Ollama</span>
               <span class="tech-tag">Lab Kit Included</span>
             </div>
-            <a href="https://riptide60.gumroad.com/l/ai-foundations" class="button" target="_blank" rel="noopener">Get the Course</a>
+            <div class="card-actions">
+              <a href="https://riptide60.gumroad.com/l/ai-foundations" class="button" target="_blank" rel="noopener">Get the Course for $39</a>
+              <a href="ai-foundations/" class="button button--outline">See Every Lecture</a>
+            </div>
           </div>
 
-          <div class="product-card">
+          <div class="product-card" id="tutoring">
             <div class="product-badge product-badge--dev">One to One</div>
             <div class="product-icon">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -151,7 +162,10 @@
               <span class="tech-tag">Python</span>
               <span class="tech-tag">AI Security</span>
             </div>
-            <a href="#contact" class="button button--outline">Book a Session</a>
+            <div class="card-actions">
+              <a href="?topic=tutoring#contact" class="button button--outline" data-topic="tutoring">Book a Session</a>
+              <a href="?topic=team#contact" class="button button--outline" data-topic="team">Train My Team</a>
+            </div>
           </div>
         </div>
       </div>

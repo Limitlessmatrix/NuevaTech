@@ -42,3 +42,22 @@ contactForm.addEventListener('submit', () => {
   contactForm.elements.subject.value = `Website inquiry from ${name}`;
   contactForm.elements.from_name.value = `${name} via nuevatech.cloud`;
 });
+
+// Prefill the contact form when someone arrives from a tutoring or team training button
+const topicText = {
+  tutoring: 'I would like to book one to one tutoring at $85 an hour.\n\nWhat I want to work on: \nDays and times that suit me (with time zone): ',
+  team: 'I would like a private AI class for my team.\n\nNumber of people: \nWhat we want to cover: \nPreferred dates: ',
+};
+const fillTopic = (topic) => {
+  const box = contactForm.elements.message;
+  if (topicText[topic] && !box.value.trim()) box.value = topicText[topic];
+};
+fillTopic(new URLSearchParams(window.location.search).get('topic'));
+document.querySelectorAll('a[data-topic]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    fillTopic(a.dataset.topic);
+    document.getElementById('contact').scrollIntoView();
+    contactForm.elements.name.focus({ preventScroll: true });
+  });
+});
