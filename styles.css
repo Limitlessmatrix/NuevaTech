@@ -611,3 +611,13 @@ textarea:focus {
   .sticky-buy span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .t-cursor { animation: none; } }
+
+/* Pay page */
+.pay-card { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; }
+.pay-card p { flex: 1; }
+.pay-tips { margin-top: 1.2rem; }
+[hidden] { display: none !important; }
+.site-footer a { color: var(--accent); }
+.pay-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 1.8rem; }
+.pay-grid .pay-card { padding: 1.3rem; }
+.section-intro a { color: var(--accent); }

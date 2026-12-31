@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay or Support | Nueva Tech</title>
+  <meta name="description" content="Pay for a tutoring session, a team class or an invoice from Nueva Tech, or support the open research." />
+  <link rel="canonical" href="https://nuevatech.cloud/pay/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="course-page">
+  <header class="site-header" role="banner">
+    <div class="container nav-wrapper">
+      <a href="../" class="brand" aria-label="Nueva Tech Home">
+        <img src="https://nuevatech.cloud/100pxNT.png" alt="Nueva Tech logo" class="brand-logo" />
+        <span>Nueva Tech</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#pay">Pay</a>
+        <a href="#support">Support</a>
+        <a href="../#training">Training</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="pay" class="section">
+      <div class="container">
+        <p class="eyebrow">Pay</p>
+        <h1>Pay Nueva Tech.</h1>
+        <p class="section-intro">Card payments are handled by Stripe. We never see your card number. If you are not sure which button is yours, <a href="../#contact">send a message</a> first.</p>
+
+        <div class="grid cards get-grid pay-grid">
+          <article class="card pay-card">
+            <h3>AI Foundations course</h3>
+            <p>The four recorded classes, slide decks and the red team lab kit. $39, one payment, checkout on Gumroad.</p>
+            <a href="https://riptide60.gumroad.com/l/ai-foundations" class="button" target="_blank" rel="noopener">Get the course for $39</a>
+          </article>
+
+          <article class="card pay-card">
+            <h3>Tutoring hour</h3>
+            <p>One to one, on your screen, on your problem. $85 an hour. Book a time first, then pay to hold it.</p>
+            <a href="#" class="button" data-pay="stripeTutoring" target="_blank" rel="noopener" hidden>Pay $85 for a session</a>
+            <a href="../?topic=tutoring#contact" class="button button--outline">Book a time</a>
+          </article>
+
+          <article class="card pay-card">
+            <h3>Team or private class</h3>
+            <p>A private session for your group. Tell us the head count and what to cover and we send a price. A deposit holds the date.</p>
+            <a href="#" class="button" data-pay="stripeTeam" target="_blank" rel="noopener" hidden>Pay the deposit</a>
+            <a href="../?topic=team#contact" class="button button--outline">Ask for a price</a>
+          </article>
+
+          <article class="card pay-card">
+            <h3>Consulting invoice</h3>
+            <p>Have an invoice from us? Enter the amount on it and the invoice number at checkout.</p>
+            <a href="#" class="button" data-pay="stripeInvoice" target="_blank" rel="noopener" hidden>Pay an invoice</a>
+            <a href="../#contact" class="button button--outline" data-pay-none="stripeInvoice">Ask about an invoice</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="section" data-pay-any="venmo cashapp chime paypal" hidden>
+      <div class="container">
+        <p class="eyebrow">Support</p>
+        <h2>Support the open research.</h2>
+        <p class="section-intro">The model research, benchmarks and write ups on the blog are free. If they helped you, a tip keeps the work going. Tips are gifts. Nothing is sold or delivered in return, and they are not tax deductible. Please use the buttons above to pay for a class, a session or an invoice.</p>
+        <div class="card-actions pay-tips">
+          <a href="#" class="button button--outline" data-pay="venmo" target="_blank" rel="noopener" hidden>Venmo</a>
+          <a href="#" class="button button--outline" data-pay="cashapp" target="_blank" rel="noopener" hidden>Cash App</a>
+          <a href="#" class="button button--outline" data-pay="chime" target="_blank" rel="noopener" hidden>Chime</a>
+          <a href="#" class="button button--outline" data-pay="paypal" target="_blank" rel="noopener" hidden>PayPal</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; <span id="year"></span> Nueva Tech. All rights reserved.</p></div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="links.js"></script>
+</body>
+</html>
