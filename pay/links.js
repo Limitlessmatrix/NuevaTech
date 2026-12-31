@@ -11,7 +11,7 @@ window.PAY_LINKS = {
   stripeInvoice: 'https://buy.stripe.com/fZuaEX0iO3kQgGvgBfc3m06',  // Payment Link where the customer chooses the amount
   venmo: '',
   cashapp: '',
-  chime: '',
+  chime: 'https://app.chime.com/link/qr?u=nuevatech',
   paypal: '',
 };
 
